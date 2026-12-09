@@ -27,6 +27,7 @@ classifiers = [
 
 
 [project.scripts]
+pyjhora-sinhala = "jhora.ui.sinhala_desktop:main"
 astrosoft = "jhora.ui.classic_app:main"
 [tool.setuptools.package-data]
 "jhora.lang" = ["*"]

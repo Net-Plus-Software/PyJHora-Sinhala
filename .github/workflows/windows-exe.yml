@@ -1,0 +1,39 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "feature/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install pyinstaller
+      - name: Build desktop application
+        shell: pwsh
+        run: pyinstaller --noconfirm --clean --windowed --name PyJHora-Sinhala --paths src --collect-all jhora --hidden-import jhora.ui.sinhala_desktop --hidden-import PyQt6.QtPrintSupport src/jhora/ui/sinhala_desktop.py
+      - name: Package artifact
+        shell: pwsh
+        run: Compress-Archive -Path dist/PyJHora-Sinhala -DestinationPath PyJHora-Sinhala-Windows.zip
+      - name: Upload Windows EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PyJHora-Sinhala-Windows
+          path: PyJHora-Sinhala-Windows.zip
+          if-no-files-found: error
