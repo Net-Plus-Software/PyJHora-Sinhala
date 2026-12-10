@@ -47,7 +47,15 @@ from types import SimpleNamespace
 from typing import Optional, Tuple, Dict,Sequence, Union, List
 from datetime import date as _date
 from math import floor
-from pyIslam.praytimes import PrayerConf, Prayer, LIST_FAJR_ISHA_METHODS
+try:
+    from pyIslam.praytimes import PrayerConf, Prayer, LIST_FAJR_ISHA_METHODS
+    _PYISLAM_AVAILABLE = True
+except ImportError:
+    # pyIslam is an optional dependency and is not published on PyPI.
+    # Keep the main PyJHora desktop application usable without it.
+    PrayerConf = Prayer = None
+    LIST_FAJR_ISHA_METHODS = ()
+    _PYISLAM_AVAILABLE = False
 
 from jhora import utils
 from jhora.panchanga import drik
@@ -144,6 +152,11 @@ def islamic_prayer_times(
         Float hours in local time: [fajr, sunrise, dhuhr, asr, maghrib, isha]
         Optionally appends [midnight] and/or [last_third] if enabled.
     """
+    if not _PYISLAM_AVAILABLE:
+        raise RuntimeError(
+            "Islamic prayer-time calculations require the optional pyIslam package."
+        )
+
     if prayer_options is None:
         prayer_options = ISLAMIC_PRAYER_OPTIONS.DEFAULT
     else:
