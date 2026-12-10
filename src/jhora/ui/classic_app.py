@@ -34,7 +34,7 @@ _FILE_FILTER = "ASTROSOFT horoscope (*.astrosoft.json);;JSON files (*.json)"
 
 
 def _preferred_application_font():
-    available = set(QFontDatabase().families())
+    available = set(QFontDatabase.families())
     for family in ("Noto Sans Sinhala", "Iskoola Pota", "Nirmala UI"):
         if family in available:
             return QFont(family, 9)
