@@ -28,12 +28,9 @@ jobs:
       - name: Build desktop application
         shell: pwsh
         run: pyinstaller --noconfirm --clean --windowed --name PyJHora-Sinhala --paths src --collect-all jhora --hidden-import jhora.ui.sinhala_desktop --hidden-import PyQt6.QtPrintSupport src/jhora/ui/sinhala_desktop.py
-      - name: Package artifact
-        shell: pwsh
-        run: Compress-Archive -Path dist/PyJHora-Sinhala -DestinationPath PyJHora-Sinhala-Windows.zip
       - name: Upload Windows EXE artifact
         uses: actions/upload-artifact@v4
         with:
           name: PyJHora-Sinhala-Windows
-          path: PyJHora-Sinhala-Windows.zip
+          path: dist/PyJHora-Sinhala
           if-no-files-found: error
