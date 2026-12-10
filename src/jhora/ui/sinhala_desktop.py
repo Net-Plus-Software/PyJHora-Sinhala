@@ -23,7 +23,7 @@ SHELL_TRANSLATIONS = {
     "D1 Rasi": "D1 රාශි", "D9 Navamsa": "D9 නවාංශ", "Dasha Periods": "දශා කාල",
 }
 def _font():
-    families = set(QFontDatabase().families())
+    families = set(QFontDatabase.families())
     for family in ("Noto Sans Sinhala", "Iskoola Pota", "Nirmala UI", "Segoe UI"):
         if family in families:
             return QFont(family, 10)
